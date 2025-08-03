@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* AI-themed premium color palette */
+    --background: 220 27% 98%;
+    --foreground: 220 9% 14%;
+
+    --card: 220 27% 98%;
+    --card-foreground: 220 9% 14%;
+
+    --popover: 220 27% 98%;
+    --popover-foreground: 220 9% 14%;
+
+    /* Purple-Pink AI brand colors */
+    --primary: 280 100% 70%;
+    --primary-foreground: 280 10% 9%;
+    --primary-glow: 300 100% 85%;
+
+    /* Glassmorphism secondary */
+    --secondary: 280 15% 96%;
+    --secondary-foreground: 280 10% 14%;
+
+    --muted: 280 10% 93%;
+    --muted-foreground: 280 10% 46%;
+
+    /* AI accent - vibrant pink */
+    --accent: 320 100% 75%;
+    --accent-foreground: 280 10% 9%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 280 15% 98%;
+
+    --border: 280 10% 91%;
+    --input: 280 10% 91%;
+    --ring: 280 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Purple-Pink gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(280 100% 70%), hsl(300 100% 85%));
+    --gradient-hero: linear-gradient(135deg, hsl(260 85% 25%) 0%, hsl(280 75% 35%) 30%, hsl(300 70% 45%) 70%, hsl(320 65% 55%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.15), rgba(255,255,255,0.08));
+    --gradient-accent: linear-gradient(135deg, hsl(280 100% 70%), hsl(320 100% 75%));
+    --gradient-feature: linear-gradient(135deg, hsl(270 60% 60%), hsl(310 80% 70%));
+    
+    /* Glassmorphism effects */
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shadow: 0 8px 32px rgba(180, 103, 240, 0.15);
+    
+    /* Purple-Pink themed shadows */
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    /* Dark Purple-Pink theme */
+    --background: 280 25% 6%;
+    --foreground: 280 15% 95%;
+
+    --card: 280 25% 8%;
+    --card-foreground: 280 15% 95%;
+
+    --popover: 280 25% 8%;
+    --popover-foreground: 280 15% 95%;
+
+    /* Dark Purple-Pink brand colors */
+    --primary: 300 100% 85%;
+    --primary-foreground: 280 25% 6%;
+    --primary-glow: 320 100% 90%;
+
+    --secondary: 280 25% 12%;
+    --secondary-foreground: 280 15% 95%;
+
+    --muted: 280 25% 12%;
+    --muted-foreground: 280 15% 70%;
+
+    --accent: 320 100% 80%;
+    --accent-foreground: 280 25% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 280 15% 95%;
+
+    --border: 280 25% 15%;
+    --input: 280 25% 15%;
+    --ring: 300 100% 85%;
+
+    /* Dark mode Purple-Pink gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(300 100% 85%), hsl(320 100% 90%));
+    --gradient-hero: linear-gradient(135deg, hsl(260 60% 15%) 0%, hsl(280 50% 20%) 30%, hsl(300 60% 25%) 70%, hsl(320 50% 30%) 100%);
+    --gradient-glass: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+    --gradient-accent: linear-gradient(135deg, hsl(300 100% 85%), hsl(320 100% 80%));
+    --gradient-feature: linear-gradient(135deg, hsl(270 80% 70%), hsl(310 90% 75%));
+    
+    /* Dark glassmorphism */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-shadow: 0 8px 32px rgba(150, 50, 200, 0.2);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism utilities */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+  
+  .glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+  }
+
+  /* Premium animations */
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  .animate-glow {
+    animation: glow 2s ease-in-out infinite alternate;
+  }
+  
+  .animate-gradient {
+    background-size: 400% 400%;
+    animation: gradient 8s ease infinite;
+  }
+  
+  /* Text gradients */
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .text-gradient-hero {
+    background: linear-gradient(135deg, hsl(280 100% 80%), hsl(320 100% 85%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-accent {
+    background: var(--gradient-accent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(0px) rotate(0deg); 
+  }
+  50% { 
+    transform: translateY(-20px) rotate(3deg); 
+  }
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  to {
+    box-shadow: 0 0 40px hsl(var(--primary-glow) / 0.6), 0 0 60px hsl(var(--primary-glow) / 0.4);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
